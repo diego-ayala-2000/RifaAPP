@@ -34,6 +34,7 @@
           <button type="button" class="tab-btn active" data-tab="confirm" role="tab">Confirmar compras</button>
           <button type="button" class="tab-btn" data-tab="dashboard" role="tab">Dashboards</button>
           <button type="button" class="tab-btn" data-tab="register" role="tab">Registrar venta</button>
+          <button type="button" class="tab-btn" data-tab="print" role="tab">Imprimir tickets</button>
         </div>
 
         <div id="confirmView">
@@ -346,6 +347,31 @@
 
             <button type="button" id="regNewSaleBtn">Registrar otra venta</button>
           </div>
+        </div>
+
+        <div id="printView" hidden>
+          <h2>Imprimir tickets para el sorteo</h2>
+          <p class="section-subtitle">
+            Genera una hoja con los números vendidos en línea, 20 por página, para recortarlos y
+            ponerlos en la caja junto con los tickets en papel. Cada ticket muestra el número, el
+            comprador, el vendedor y el teléfono de contacto.
+          </p>
+          <fieldset class="print-options">
+            <legend>¿Qué números imprimir?</legend>
+            <label class="radio-option">
+              <input type="radio" name="printStatus" value="approved" checked />
+              <span><strong>Solo compras confirmadas</strong> <span id="printApprovedCount" class="muted-text"></span></span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="printStatus" value="all" />
+              <span><strong>Confirmadas y pendientes</strong> <span id="printAllCount" class="muted-text"></span></span>
+            </label>
+          </fieldset>
+          <a id="openPrintBtn" class="copy-btn link-btn" href="#" target="_blank" rel="noopener">Abrir hoja para imprimir</a>
+          <p class="muted-text">
+            Se abre en una pestaña nueva. Ahí presiona <strong>"Imprimir"</strong>. Si quedan compras
+            pendientes, confírmalas antes de imprimir para que entren al sorteo.
+          </p>
         </div>
       </section>
     </main>

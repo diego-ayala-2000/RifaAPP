@@ -938,6 +938,7 @@ async function loadAll() {
 
     renderConfirmView(latestPurchases);
     if (latestDashboard) renderDashboard(latestDashboard);
+    updatePrintView();
 
     // Vendedores: si falla (p. ej. falta la migración), no bloquea el resto del panel.
     loadSellers();
@@ -951,6 +952,36 @@ async function loadAll() {
   }
 }
 
+// ---------- Imprimir tickets para el sorteo ----------
+
+const printView = document.getElementById('printView');
+const openPrintBtn = document.getElementById('openPrintBtn');
+const printApprovedCount = document.getElementById('printApprovedCount');
+const printAllCount = document.getElementById('printAllCount');
+
+function printableNumbers(numbers) {
+  return (numbers || []).filter((n) => n.transactionId);
+}
+
+function countLabel(count) {
+  const pages = Math.ceil(count / 20);
+  return `(${count} ${count === 1 ? 'número' : 'números'} · ${pages} ${pages === 1 ? 'hoja' : 'hojas'})`;
+}
+
+function updatePrintView() {
+  const numbers = printableNumbers(latestDashboard?.numbers);
+  const approved = numbers.filter((n) => n.transactionStatus === 'approved').length;
+  printApprovedCount.textContent = latestDashboard ? countLabel(approved) : '';
+  printAllCount.textContent = latestDashboard ? countLabel(numbers.length) : '';
+
+  const status = document.querySelector('input[name="printStatus"]:checked')?.value || 'approved';
+  openPrintBtn.href = `imprimir.html?k=${encodeURIComponent(ADMIN_KEY)}&estado=${status}`;
+}
+
+document.querySelectorAll('input[name="printStatus"]').forEach((input) => {
+  input.addEventListener('change', updatePrintView);
+});
+
 // ---------- Navegación ----------
 
 tabButtons.forEach((btn) => {
@@ -962,6 +993,8 @@ tabButtons.forEach((btn) => {
     confirmView.hidden = tab !== 'confirm';
     dashboardView.hidden = tab !== 'dashboard';
     registerView.hidden = tab !== 'register';
+    printView.hidden = tab !== 'print';
+    if (tab === 'print') updatePrintView();
 
     // El gráfico se dibuja al ancho real, que solo se conoce con la vista visible.
     if (tab === 'dashboard' && latestDashboard) renderSalesChart(latestDashboard.transactions);

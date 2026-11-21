@@ -1480,3 +1480,30 @@ button:hover {
   color: inherit;
   font-weight: 700;
 }
+
+/* admin.html · Imprimir tickets */
+.print-options {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin: 0 0 16px;
+}
+
+.print-options legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.radio-option input {
+  width: auto;
+  margin: 0;
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" class="raffle-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title data-raffle-text="Tickets para el sorteo · {title}">Tickets para el sorteo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Hoja de tickets para recortar: 20 por página (4 columnas × 5 filas).
+         Medidas en mm para que calce tanto en Carta como en A4. */
+      @page {
+        margin: 10mm;
+      }
+
+      .print-toolbar {
+        max-width: 190mm;
+        margin: 24px auto 16px;
+      }
+
+      .print-sheet {
+        width: 190mm;
+        height: 250mm;
+        margin: 0 auto 24px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(5, 1fr);
+        background: #fff;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .print-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .draw-ticket {
+        border: 1px dashed #9aa5b1;
+        margin: -0.5px;
+        padding: 4mm 3.5mm;
+        display: flex;
+        flex-direction: column;
+        gap: 1.6mm;
+        overflow: hidden;
+        color: #1f2933;
+        font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      }
+
+      .draw-ticket .t-raffle {
+        font-size: 6.5pt;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #8e1c1c;
+        line-height: 1.2;
+      }
+
+      .draw-ticket .t-number {
+        font-size: 26pt;
+        font-weight: 800;
+        line-height: 1;
+        color: #c62828;
+        margin-bottom: 1mm;
+      }
+
+      .draw-ticket .t-number small {
+        font-size: 11pt;
+        font-weight: 700;
+        margin-right: 1mm;
+      }
+
+      .draw-ticket .t-field {
+        font-size: 8.5pt;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+
+      .draw-ticket .t-field span {
+        display: block;
+        font-size: 6.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #5f6b76;
+      }
+
+      .draw-ticket .t-field strong {
+        font-weight: 700;
+      }
+
+      .draw-ticket.empty {
+        border-color: #e4e7eb;
+      }
+
+      @media print {
+        html,
+        body {
+          background: #fff !important;
+        }
+
+        .print-toolbar {
+          display: none !important;
+        }
+
+        .print-sheet {
+          margin: 0;
+          box-shadow: none;
+        }
+
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="print-toolbar">
+      <section class="card" id="accessDenied" hidden>
+        <h2>Enlace no válido</h2>
+        <p class="section-subtitle">Abre esta hoja desde el panel de administración (pestaña "Imprimir tickets").</p>
+      </section>
+
+      <section class="card" id="toolbarCard">
+        <h2>Tickets para el sorteo</h2>
+        <p class="section-subtitle" id="printSummary">Cargando números...</p>
+        <div class="result-actions">
+          <button type="button" id="printBtn" disabled>Imprimir</button>
+        </div>
+        <p class="muted-text">
+          Consejo: en la ventana de impresión deja la escala en <strong>100%</strong> (o "Tamaño real")
+          y desactiva <strong>"Encabezados y pies de página"</strong>.
+        </p>
+      </section>
+    </div>
+
+    <div id="sheets"></div>
+
+    <script src="raffle.js"></script>
+    <script src="imprimir.js"></script>
+  </body>
+</html>
