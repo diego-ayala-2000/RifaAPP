@@ -8,20 +8,22 @@
     <link rel="stylesheet" href="styles.css" />
     <style>
       /* Hoja de tickets para recortar: 20 por página (4 columnas × 5 filas).
-         Hoja tamaño Carta (215,9 × 279,4 mm) con márgenes de 10 mm. */
+         Hoja tamaño Carta (215,9 × 279,4 mm) sin márgenes: los tickets llegan al borde
+         y las líneas de corte van solo entre ellos. */
       @page {
         size: letter;
-        margin: 10mm;
+        margin: 0;
       }
 
       .print-toolbar {
-        max-width: 195mm;
+        max-width: 215.9mm;
         margin: 24px auto 16px;
       }
 
       .print-sheet {
-        width: 195mm;
-        height: 258mm;
+        width: 215.9mm;
+        height: 279.4mm;
+        overflow: hidden;
         margin: 0 auto 24px;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -38,9 +40,10 @@
       }
 
       .draw-ticket {
-        border: 1px dashed #9aa5b1;
-        margin: -0.5px;
-        padding: 4mm 3.5mm;
+        border-right: 1px dashed #9aa5b1;
+        border-bottom: 1px dashed #9aa5b1;
+        /* Margen interior amplio: muchas impresoras no imprimen los últimos mm del borde. */
+        padding: 7mm 6mm;
         display: flex;
         flex-direction: column;
         gap: 1.6mm;
@@ -91,6 +94,15 @@
         font-weight: 700;
       }
 
+      /* Sin línea en el borde de la hoja: última columna y última fila. */
+      .draw-ticket:nth-child(4n) {
+        border-right: none;
+      }
+
+      .draw-ticket:nth-child(n + 17) {
+        border-bottom: none;
+      }
+
       .draw-ticket.empty {
         border-color: #e4e7eb;
       }
@@ -131,8 +143,9 @@
           <button type="button" id="printBtn" disabled>Imprimir</button>
         </div>
         <p class="muted-text">
-          Consejo: en la ventana de impresión deja la escala en <strong>100%</strong> (o "Tamaño real")
-          y desactiva <strong>"Encabezados y pies de página"</strong>.
+          En la ventana de impresión elige papel <strong>Carta</strong>, márgenes
+          <strong>"Ninguno"</strong>, escala <strong>100%</strong> y desactiva
+          <strong>"Encabezados y pies de página"</strong>.
         </p>
       </section>
     </div>
