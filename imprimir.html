@@ -8,19 +8,20 @@
     <link rel="stylesheet" href="styles.css" />
     <style>
       /* Hoja de tickets para recortar: 20 por página (4 columnas × 5 filas).
-         Medidas en mm para que calce tanto en Carta como en A4. */
+         Hoja tamaño Carta (215,9 × 279,4 mm) con márgenes de 10 mm. */
       @page {
+        size: letter;
         margin: 10mm;
       }
 
       .print-toolbar {
-        max-width: 190mm;
+        max-width: 195mm;
         margin: 24px auto 16px;
       }
 
       .print-sheet {
-        width: 190mm;
-        height: 250mm;
+        width: 195mm;
+        height: 258mm;
         margin: 0 auto 24px;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
