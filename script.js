@@ -89,11 +89,20 @@ function renderPrizeList(list, prizes) {
     name.textContent = prize.name;
 
     item.append(icon, name);
+
+    // qty: el mismo premio se entrega varias veces (ej. 4 ganadores de una entrada doble).
+    if (prize.qty > 1) {
+      const qty = document.createElement('span');
+      qty.className = 'prize-qty';
+      qty.textContent = `${prize.qty}×`;
+      qty.title = `${prize.qty} premios`;
+      item.append(qty);
+    }
     list.append(item);
   });
 }
 
-// Cada premio puede venir como texto o como { name, icon }.
+// Cada premio puede venir como texto o como { name, icon, qty }.
 function renderPrizes(rawPrizes, ranked) {
   const grid = document.getElementById('prizeGrid');
   const list = document.getElementById('prizeList');

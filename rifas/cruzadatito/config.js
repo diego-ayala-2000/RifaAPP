@@ -31,20 +31,20 @@ export default {
     note: null,
     when: 'a fines de enero de 2027'
   },
-  // Cada premio puede ser texto o { icon, name } (el ícono se usa en la lista).
+  // Cada premio puede ser texto o { icon, name, qty } (qty: cuántas veces se entrega; muestra "4×").
   prizes: [
     { icon: '🗿', name: 'Escultura de Rose Marie Clarke' },
     { icon: '🖼️', name: 'Grabado de Antonia Labadía' },
     { icon: '🙏', name: 'Retablo antiguo de la Virgen' },
     { icon: '🎨', name: 'Grabado de Claudia Blanco' },
-    { icon: '⛸️', name: '4 entradas dobles a CeroGrado' },
-    { icon: '🤸', name: '4 entradas dobles a Trampoline Park' },
-    { icon: '📿', name: '1 joya de Sole Tagle Collares' },
-    { icon: '💎', name: '1 par de aros de Claudia Blanco' },
-    { icon: '🧴', name: '2 productos Zaffco' },
+    { icon: '⛸️', name: 'Entrada doble a CeroGrado', qty: 4 },
+    { icon: '🤸', name: 'Entrada doble a Trampoline Park', qty: 4 },
+    { icon: '📿', name: 'Joya de Sole Tagle Collares' },
+    { icon: '💎', name: 'Par de aros de Claudia Blanco' },
+    { icon: '🧴', name: 'Producto Zaffco', qty: 2 },
     { icon: '🧺', name: 'Productos Granja Magdalena' },
-    { icon: '🥛', name: '2 sets de Vasos de Gallo' },
-    { icon: '🍞', name: "2 panes de masa madre de Tito's Panadería Móvil" }
+    { icon: '🥛', name: 'Set de Vasos de Gallo', qty: 2 },
+    { icon: '🍞', name: "Pan de masa madre de Tito's Panadería Móvil", qty: 2 }
   ],
   prizesRanked: false,
   prizeNote: null,
