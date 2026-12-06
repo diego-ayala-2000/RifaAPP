@@ -2,7 +2,7 @@
 // Los campos en null o listas vacías se ocultan en la página. Ver rifas/jmj/config.js
 // para la explicación de cada campo.
 //
-// PENDIENTE: precio, fecha del sorteo y Mercado Pago.
+// PENDIENTE: confirmar precio y agregar Mercado Pago (mercadoPagoUrl).
 export default {
   shortName: 'Cruzada por Tito',
   title: 'Rifa Cruzada por Tito',
@@ -27,9 +27,9 @@ export default {
   price: 2000,
   firstNumber: 1,
   draw: {
-    title: 'Fecha del sorteo por definir',
+    title: 'Sorteo a fines de enero de 2027',
     note: null,
-    when: null
+    when: 'a fines de enero de 2027'
   },
   // Cada premio puede ser texto o { icon, name } (el ícono se usa en la lista).
   prizes: [
