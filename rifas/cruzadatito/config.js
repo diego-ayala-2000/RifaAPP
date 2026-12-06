@@ -1,8 +1,6 @@
 // Datos de la rifa Cruzada por Tito (proyecto de Vercel con RAFFLE=cruzadatito).
 // Los campos en null o listas vacías se ocultan en la página. Ver rifas/jmj/config.js
 // para la explicación de cada campo.
-//
-// PENDIENTE: agregar Mercado Pago (mercadoPagoUrl).
 export default {
   shortName: 'Cruzada por Tito',
   title: 'Rifa Cruzada por Tito',
@@ -55,7 +53,7 @@ export default {
     bank: 'BancoEstado',
     email: 'titohr@gmail.com y saraheviab@gmail.com'
   },
-  mercadoPagoUrl: null,
+  mercadoPagoUrl: 'https://link.mercadopago.cl/cruzadaportito',
   sellerNoun: null,
   commonFundWhatsapp: null,
   contactEmail: null,

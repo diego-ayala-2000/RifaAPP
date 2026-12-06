@@ -33,7 +33,7 @@
         <div class="tabs" role="tablist">
           <button type="button" class="tab-btn active" data-tab="confirm" role="tab">Confirmar compras</button>
           <button type="button" class="tab-btn" data-tab="dashboard" role="tab">Dashboards</button>
-          <button type="button" class="tab-btn" data-tab="register" role="tab">Registrar venta</button>
+          <button type="button" class="tab-btn" data-tab="register" role="tab">Vender</button>
           <button type="button" class="tab-btn" data-tab="print" role="tab">Imprimir tickets</button>
         </div>
 
@@ -263,90 +263,27 @@
 
         <div id="registerView" hidden>
           <div class="section-heading">
-            <h2>Registrar venta por un vendedor</h2>
+            <h2>Vender</h2>
           </div>
           <p class="section-subtitle">
-            Usa esto si un vendedor no puede registrar su venta. Elige el vendedor y
-            carga todos los datos del comprador y el comprobante. Queda como
-            <strong>pendiente</strong> igual que cualquier venta.
+            Registra ventas igual que un vendedor: se asignan los números, se genera el ticket
+            PDF para enviar por WhatsApp y en "Mis ventas" ves su historial. Elige a nombre de
+            qué vendedor queda la venta.
           </p>
 
-          <form id="regForm">
-            <div class="form-grid">
-              <label>
-                Vendedor
-                <select id="regSeller" name="sellerId" required>
-                  <option value="" disabled selected>Selecciona un vendedor</option>
-                </select>
-              </label>
-              <label>
-                Nombre del comprador
-                <input type="text" id="regName" name="name" placeholder="Ej. Ana López" required />
-              </label>
-              <label>
-                Correo del comprador
-                <input type="email" id="regEmail" name="email" placeholder="comprador@email.com" required />
-              </label>
-              <label>
-                Teléfono / WhatsApp del comprador
-                <input type="tel" id="regPhone" name="phone" inputmode="numeric" placeholder="912345678" required />
-                <small><strong>9 dígitos</strong>, sin el +56. Cada cliente queda ligado a su teléfono.</small>
-              </label>
-            </div>
+          <label class="sell-as">
+            Vender como
+            <select id="regSeller">
+              <option value="" disabled selected>Selecciona un vendedor</option>
+            </select>
+          </label>
+          <p id="sellNoSellers" class="muted-text" hidden>
+            Todavía no hay vendedores. Crea uno en <strong>Dashboards → Vendedores</strong>
+            (por ejemplo, con tu nombre) y vuelve aquí.
+          </p>
 
-            <h3 class="raffle-numbers-title">Cantidad de rifas</h3>
-            <div class="ticket-options" id="regTicketOptions">
-              <label class="ticket-option"><input type="radio" name="regTickets" value="1" /><span>1 rifa</span></label>
-              <label class="ticket-option"><input type="radio" name="regTickets" value="2" /><span>2 rifas</span></label>
-              <label class="ticket-option"><input type="radio" name="regTickets" value="3" /><span>3 rifas</span></label>
-              <label class="ticket-option"><input type="radio" name="regTickets" value="5" checked /><span>5 rifas</span></label>
-              <label class="ticket-option"><input type="radio" name="regTickets" value="10" /><span>10 rifas</span></label>
-              <label class="ticket-option"><input type="radio" name="regTickets" value="20" /><span>20 rifas</span></label>
-            </div>
-            <label class="ticket-custom">
-              <span>O ingresa una cantidad exacta</span>
-              <input type="number" id="regCustomQty" name="regCustomQty" min="1" max="1000" step="1" inputmode="numeric" placeholder="Ej. 7" />
-            </label>
-
-            <div class="summary">
-              <p>Precio por rifa: <strong data-price-qty="1"></strong></p>
-              <p>Total de la venta: <strong id="regTotalPrice"></strong></p>
-            </div>
-
-            <div class="form-grid">
-              <label class="full-width">
-                Monto pagado por el comprador
-                <input id="regDepositAmount" type="number" name="depositAmount" readonly tabindex="-1" required />
-                <small id="regDepositHint">Se calcula automáticamente según la cantidad de rifas.</small>
-              </label>
-              <label class="full-width">
-                Comprobante de pago
-                <input id="regProofFile" type="file" name="proofFile" accept="image/*,.pdf" required />
-                <small>Foto o PDF del comprobante (máx. 4MB).</small>
-              </label>
-            </div>
-
-            <button type="submit">Registrar venta</button>
-          </form>
-
-          <div id="regMessage" class="message" aria-live="polite"></div>
-
-          <div id="regResultPanel" class="result-panel" hidden>
-            <h3>✅ Venta registrada</h3>
-            <p>Números asignados al comprador:</p>
-            <p class="assigned-numbers" id="regAssignedNumbers"></p>
-
-            <p>Mensaje listo para reenviar por WhatsApp:</p>
-            <textarea id="regWaMessage" class="wa-message" readonly></textarea>
-
-            <div class="result-actions">
-              <button type="button" id="regCopyMessageBtn" class="copy-btn">Copiar mensaje</button>
-              <a id="regWaLink" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
-              <span id="regCopyFeedback" class="copy-feedback" aria-live="polite"></span>
-            </div>
-
-            <button type="button" id="regNewSaleBtn">Registrar otra venta</button>
-          </div>
+          <iframe id="sellFrame" class="sell-frame" title="Portal de ventas" hidden
+            allow="clipboard-write; web-share"></iframe>
         </div>
 
         <div id="printView" hidden>

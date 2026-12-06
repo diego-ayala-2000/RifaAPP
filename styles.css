@@ -1538,3 +1538,35 @@ button:hover {
   font-size: 0.95rem;
   line-height: 1.2;
 }
+
+/* admin.html · pestaña Vender: portal del vendedor (vendedor.html?embed=1) en un iframe */
+.sell-as {
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+
+.sell-frame {
+  display: block;
+  width: 100%;
+  min-height: 600px;
+  border: 0;
+}
+
+.embedded body {
+  background: transparent;
+}
+
+.embedded .container {
+  max-width: none;
+  padding: 0;
+}
+
+.embedded .hero-card {
+  display: none;
+}
+
+.embedded .card {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}

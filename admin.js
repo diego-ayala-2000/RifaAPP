@@ -4,11 +4,6 @@ const ADMIN_KEY =
   new URLSearchParams(location.search).get('key') ||
   '';
 
-// Se completan con los datos de la rifa (raffle.js) antes de mostrar la página.
-let PRICE_PER_TICKET = 0;
-let RAFFLE_NAME = '';
-let DRAW_WHEN = '';
-
 const accessDenied = document.getElementById('accessDenied');
 const adminPanel = document.getElementById('adminPanel');
 
@@ -69,25 +64,9 @@ const rankingAllEmpty = document.getElementById('rankingAllEmpty');
 const rankingWeekBody = document.getElementById('rankingWeekBody');
 const rankingWeekEmpty = document.getElementById('rankingWeekEmpty');
 
-const regForm = document.getElementById('regForm');
 const regSeller = document.getElementById('regSeller');
-const regName = document.getElementById('regName');
-const regEmail = document.getElementById('regEmail');
-const regPhone = document.getElementById('regPhone');
-const regTicketInputs = document.querySelectorAll('input[name="regTickets"]');
-const regCustomQty = document.getElementById('regCustomQty');
-const regTotalPrice = document.getElementById('regTotalPrice');
-const regDepositAmount = document.getElementById('regDepositAmount');
-const regDepositHint = document.getElementById('regDepositHint');
-const regProofFile = document.getElementById('regProofFile');
-const regMessage = document.getElementById('regMessage');
-const regResultPanel = document.getElementById('regResultPanel');
-const regAssignedNumbers = document.getElementById('regAssignedNumbers');
-const regWaMessage = document.getElementById('regWaMessage');
-const regWaLink = document.getElementById('regWaLink');
-const regCopyMessageBtn = document.getElementById('regCopyMessageBtn');
-const regCopyFeedback = document.getElementById('regCopyFeedback');
-const regNewSaleBtn = document.getElementById('regNewSaleBtn');
+const sellFrame = document.getElementById('sellFrame');
+const sellNoSellers = document.getElementById('sellNoSellers');
 
 let latestPurchases = [];
 let latestDashboard = null;
@@ -452,149 +431,58 @@ function renderSellers(rows) {
   renderSellerOptions(rows);
 }
 
+// ---------- Vender (portal del vendedor dentro del panel) ----------
+
+const SELL_AS_KEY = 'admin-sell-as';
+
 function renderSellerOptions(rows) {
   if (!regSeller) return;
-  const current = regSeller.value;
+  let current = regSeller.value;
+  if (!current) {
+    try { current = localStorage.getItem(SELL_AS_KEY) || ''; } catch (error) { current = ''; }
+  }
+  if (!rows.some((row) => row.token === current)) current = rows.length === 1 ? rows[0].token : '';
+
   regSeller.innerHTML =
     `<option value="" disabled${current ? '' : ' selected'}>Selecciona un vendedor</option>` +
-    rows.map((row) => `<option value="${row.id}"${String(row.id) === current ? ' selected' : ''}>${escapeHtml(row.name)}</option>`).join('');
+    rows.map((row) => `<option value="${escapeHtml(row.token)}"${row.token === current ? ' selected' : ''}>${escapeHtml(row.name)}</option>`).join('');
+
+  sellNoSellers.hidden = rows.length !== 0;
+  regSeller.closest('label').hidden = rows.length === 0;
+  loadSellFrame();
 }
 
-// ---------- Registrar venta por un vendedor ----------
-
-function regSetMessage(text, type = 'info') {
-  regMessage.className = `message ${type}`;
-  regMessage.style.display = 'block';
-  regMessage.textContent = text;
-}
-
-function regClearMessage() {
-  regMessage.style.display = 'none';
-  regMessage.textContent = '';
-}
-
-function regGetQuantity() {
-  if (regCustomQty.value !== '') {
-    const custom = Math.floor(Number(regCustomQty.value));
-    if (Number.isFinite(custom) && custom >= 1) return custom;
+function loadSellFrame() {
+  const token = regSeller.value;
+  if (!token) {
+    sellFrame.hidden = true;
+    sellFrame.removeAttribute('src');
+    return;
   }
-  const selected = document.querySelector('input[name="regTickets"]:checked');
-  return Number(selected?.value || 1);
+  const src = `vendedor.html?t=${encodeURIComponent(token)}&embed=1`;
+  if (sellFrame.getAttribute('src') !== src) sellFrame.setAttribute('src', src);
+  sellFrame.hidden = false;
 }
 
-function regUpdateTotal() {
-  const quantity = regGetQuantity();
-  const total = quantity * PRICE_PER_TICKET;
-  regTotalPrice.textContent = formatAmount(total);
-  regDepositAmount.value = total;
-  regDepositHint.textContent = `${formatAmount(total)} = ${quantity} ${quantity === 1 ? 'rifa' : 'rifas'} × ${formatAmount(PRICE_PER_TICKET)} (automático).`;
-}
-
-function regNormalizePhone(raw) {
-  const digits = String(raw || '').replace(/\D/g, '');
-  if (!digits) return '';
-  if (digits.startsWith('56')) return digits;
-  if (digits.length === 9) return `56${digits}`;
-  return digits;
-}
-
-function regBuildMessage({ name, sellerName, quantity, amount, numbers, history }) {
-  const past = history && Array.isArray(history.transactions) ? history.transactions : [];
-  const word = (n) => (n === 1 ? 'rifa' : 'rifas');
-
-  let msg =
-    `¡Hola ${name}! 🎟️\n\n` +
-    `¡Gracias por participar en la ${RAFFLE_NAME}!\n\n` +
-    `Tu compra de ${quantity} ${word(quantity)} por ${formatAmount(amount)} quedó registrada con ${sellerName}.\n\n` +
-    `🔢 ${past.length ? 'Tus números nuevos son' : 'Tus números son'}: ${numbers.join(', ')}\n\n`;
-
-  if (past.length) {
-    const lines = past.map((tx) => {
-      const detail = tx.numbers && tx.numbers.length ? ` (n° ${tx.numbers.join(', ')})` : '';
-      const date = new Date(tx.date).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric' });
-      return `• ${date}: ${tx.quantity} ${word(tx.quantity)}${detail}`;
-    });
-    const totalRifas = (history.totalRifas || 0) + quantity;
-    msg += `📋 Compras anteriores:\n${lines.join('\n')}\n\nEn total llevas ${totalRifas} ${word(totalRifas)} en la rifa 🎉\n\n`;
-  }
-
-  msg +=
-    `Guarda este mensaje. Tu participación se confirma una vez verificado el pago.` +
-    `${DRAW_WHEN ? ` El sorteo será ${DRAW_WHEN}.` : ''}\n\n` +
-    `¡Mucha suerte! 🍀`;
-
-  return msg;
-}
-
-async function handleRegisterSale(event) {
-  event.preventDefault();
-
-  const sellerId = regSeller.value;
-  const sellerName = regSeller.options[regSeller.selectedIndex]?.text || '';
-  const name = regName.value.trim();
-  const email = regEmail.value.trim();
-  const phoneRaw = regPhone.value.trim();
-  const phone = phoneRaw.replace(/\D/g, '').replace(/^56(?=\d{9}$)/, '');
-  const quantity = regGetQuantity();
-  const amount = quantity * PRICE_PER_TICKET;
-  const proofFile = regProofFile.files?.[0];
-
-  if (!sellerId) return regSetMessage('Selecciona un vendedor.', 'error');
-  if (!name || !email || !phoneRaw) return regSetMessage('Completa nombre, correo y teléfono del comprador.', 'error');
-  if (phone.length !== 9) return regSetMessage('El teléfono del comprador debe tener 9 dígitos (ej. 912345678).', 'error');
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1000) return regSetMessage('Cantidad de rifas inválida (1 a 1000).', 'error');
-  if (!proofFile) return regSetMessage('Adjunta el comprobante de pago.', 'error');
-  if (proofFile.size > 4 * 1024 * 1024) return regSetMessage('El comprobante debe ser menor a 4MB.', 'error');
-
-  regSetMessage('Registrando la venta...', 'info');
-
+// El portal va en un iframe del mismo sitio: su alto se ajusta al contenido.
+let sellFrameObserver = null;
+sellFrame.addEventListener('load', () => {
   try {
-    const payload = new FormData();
-    payload.set('sellerId', sellerId);
-    payload.set('name', name);
-    payload.set('email', email);
-    payload.set('phone', phone);
-    payload.set('quantity', String(quantity));
-    payload.set('depositAmount', String(amount));
-    payload.set('proofFile', proofFile);
-
-    const response = await fetch('/api/admin/register-sale', {
-      method: 'POST',
-      headers: { 'x-admin-key': ADMIN_KEY },
-      body: payload
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (response.status === 401) {
-      showAccessDenied();
-      return;
-    }
-    if (!response.ok) {
-      throw new Error(result.error || 'No se pudo registrar la venta.');
-    }
-
-    const numbers = result.data?.raffleNumbers || [];
-    const text = regBuildMessage({ name, sellerName, quantity, amount, numbers, history: result.history });
-
-    regAssignedNumbers.textContent = numbers.join('  ·  ');
-    regWaMessage.value = text;
-    const phoneDigits = regNormalizePhone(phone);
-    regWaLink.href = phoneDigits
-      ? `https://wa.me/${phoneDigits}?text=${encodeURIComponent(text)}`
-      : `https://wa.me/?text=${encodeURIComponent(text)}`;
-
-    regClearMessage();
-    regResultPanel.hidden = false;
-    regResultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    regForm.reset();
-    regUpdateTotal();
-    loadAll();
+    const doc = sellFrame.contentDocument;
+    const fit = () => { sellFrame.style.height = `${Math.ceil(doc.documentElement.getBoundingClientRect().height)}px`; };
+    sellFrameObserver?.disconnect();
+    sellFrameObserver = new ResizeObserver(fit);
+    sellFrameObserver.observe(doc.body);
+    fit();
   } catch (error) {
-    regSetMessage(error.message, 'error');
+    sellFrame.style.height = '1600px';
   }
-}
+});
+
+regSeller.addEventListener('change', () => {
+  try { localStorage.setItem(SELL_AS_KEY, regSeller.value); } catch (error) { /* sin almacenamiento */ }
+  loadSellFrame();
+});
 
 async function copyText(text, button) {
   const original = button.textContent;
@@ -1032,45 +920,6 @@ refreshDashboardBtn.addEventListener('click', loadAll);
 refreshSellersBtn.addEventListener('click', () => loadSellers(true));
 createSellerForm.addEventListener('submit', handleCreateSeller);
 downloadNumbersBtn.addEventListener('click', downloadNumbersCsv);
-
-regForm.addEventListener('submit', handleRegisterSale);
-
-regTicketInputs.forEach((input) => {
-  input.addEventListener('change', () => {
-    regCustomQty.value = '';
-    regUpdateTotal();
-  });
-});
-
-regCustomQty.addEventListener('input', () => {
-  regTicketInputs.forEach((input) => { input.checked = false; });
-  regUpdateTotal();
-});
-
-regCopyMessageBtn.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(regWaMessage.value);
-    regCopyFeedback.textContent = '¡Mensaje copiado!';
-  } catch (error) {
-    regWaMessage.focus();
-    regWaMessage.select();
-    regCopyFeedback.textContent = 'Copia el texto manualmente (Ctrl/Cmd + C).';
-  }
-  setTimeout(() => { regCopyFeedback.textContent = ''; }, 3000);
-});
-
-regNewSaleBtn.addEventListener('click', () => {
-  regResultPanel.hidden = true;
-  regClearMessage();
-  regForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
-
-window.raffleReady.then((raffle) => {
-  PRICE_PER_TICKET = raffle.price;
-  RAFFLE_NAME = raffle.ticketName;
-  DRAW_WHEN = raffle.draw?.when || '';
-  regUpdateTotal();
-});
 
 if (!ADMIN_KEY) {
   showAccessDenied();
