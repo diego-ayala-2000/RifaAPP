@@ -59,5 +59,6 @@ export default {
   sellerNoun: null,
   commonFundWhatsapp: null,
   contactEmail: null,
-  sellerSignup: true
+  // Un solo vendedor: su enlace se crea en el panel admin (Dashboards → Vendedores).
+  sellerSignup: false
 };
