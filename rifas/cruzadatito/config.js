@@ -2,7 +2,7 @@
 // Los campos en null o listas vacías se ocultan en la página. Ver rifas/jmj/config.js
 // para la explicación de cada campo.
 //
-// PENDIENTE: precio, premios, fecha del sorteo, datos de transferencia y Mercado Pago.
+// PENDIENTE: precio, fecha del sorteo y Mercado Pago.
 export default {
   shortName: 'Cruzada por Tito',
   title: 'Rifa Cruzada por Tito',
@@ -17,7 +17,7 @@ export default {
       'Hace unos meses, nuestro papá, Tito, fue operado de cáncer de próstata.',
       'En los exámenes preoperatorios le detectaron un nódulo muy grande, de 8 × 6 × 4 cm, en la tiroides, y nuevamente necesita operarse. En el sistema público, el plazo es de más de un año.',
       'Como familia, queremos acompañarlo y ayudar a reunir los fondos necesarios para que pueda hacerlo.',
-      'Para esto organizamos esta rifa, con 10 premios reunidos gracias a la generosidad de quienes se han sumado.',
+      'Para esto organizamos esta rifa, con 12 premios reunidos gracias a la generosidad de quienes se han sumado.',
       'Cada número cuenta y cada aporte significa y ayuda muchísimo.'
     ],
     closing: '¡Gracias por ser parte de esta CRUZADA! 💙'
@@ -31,12 +31,31 @@ export default {
     note: null,
     when: null
   },
-  // PENDIENTE: los 10 premios. Pueden ser texto o { icon, name }.
-  prizes: [],
+  // Cada premio puede ser texto o { icon, name } (el ícono se usa en la lista).
+  prizes: [
+    { icon: '🗿', name: 'Escultura de Rose Marie Clarke' },
+    { icon: '🖼️', name: 'Grabado de Antonia Labadía' },
+    { icon: '🙏', name: 'Retablo antiguo de la Virgen' },
+    { icon: '🎨', name: 'Grabado de Claudia Blanco' },
+    { icon: '⛸️', name: '4 entradas dobles a CeroGrado' },
+    { icon: '🤸', name: '4 entradas dobles a Trampoline Park' },
+    { icon: '📿', name: '1 joya de Sole Tagle Collares' },
+    { icon: '💎', name: '1 par de aros de Claudia Blanco' },
+    { icon: '🧴', name: '2 productos Zaffco' },
+    { icon: '🧺', name: 'Productos Granja Magdalena' },
+    { icon: '🥛', name: '2 sets de Vasos de Gallo' },
+    { icon: '🍞', name: "2 panes de masa madre de Tito's Panadería Móvil" }
+  ],
   prizesRanked: false,
-  prizeNote: '🎁 10 premios reunidos gracias a la generosidad de quienes se han sumado. ¡Muy pronto los publicamos!',
-  // PENDIENTE: datos de transferencia ({ name, rut, accountType, account, bank, email }).
-  bank: null,
+  prizeNote: null,
+  bank: {
+    name: 'Héctor Manuel',
+    rut: '12.054.959-6',
+    accountType: 'CuentaRUT',
+    account: '00012054959',
+    bank: 'BancoEstado',
+    email: 'titohr@gmail.com y saraheviab@gmail.com'
+  },
   mercadoPagoUrl: null,
   sellerNoun: null,
   commonFundWhatsapp: null,
