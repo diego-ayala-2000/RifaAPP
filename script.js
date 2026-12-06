@@ -121,7 +121,9 @@ function renderPrizes(rawPrizes, ranked) {
 
   if (count) {
     count.hidden = ranked || prizes.length === 0;
-    count.textContent = `${prizes.length} ${prizes.length === 1 ? 'premio' : 'premios'}`;
+    // Cuenta cada premio repetido tantas veces como se entrega (qty).
+    const total = prizes.reduce((sum, prize) => sum + (prize.qty > 1 ? prize.qty : 1), 0);
+    count.textContent = `${total} ${total === 1 ? 'premio' : 'premios'}`;
   }
 }
 

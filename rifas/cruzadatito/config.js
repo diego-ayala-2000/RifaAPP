@@ -17,7 +17,7 @@ export default {
       'Hace unos meses, nuestro papá, Tito, fue operado de cáncer de próstata.',
       'En los exámenes preoperatorios le detectaron un nódulo muy grande, de 8 × 6 × 4 cm, en la tiroides, y nuevamente necesita operarse. En el sistema público, el plazo es de más de un año.',
       'Como familia, queremos acompañarlo y ayudar a reunir los fondos necesarios para que pueda hacerlo.',
-      'Para esto organizamos esta rifa, con 12 premios reunidos gracias a la generosidad de quienes se han sumado.',
+      'Para esto organizamos esta rifa, con 21 premios reunidos gracias a la generosidad de quienes se han sumado.',
       'Cada número cuenta y cada aporte significa y ayuda muchísimo.'
     ],
     closing: '¡Gracias por ser parte de esta CRUZADA! 💙'
