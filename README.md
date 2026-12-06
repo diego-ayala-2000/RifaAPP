@@ -20,14 +20,35 @@ Cada rifa es un **proyecto de Vercel distinto** conectado a este mismo repositor
 su propia base de datos Neon, su propio Blob y su propia clave admin. La variable de
 entorno `RAFFLE` dice qué rifa es (`jmj` o `postconfirmacion`; sin ella se usa `jmj`).
 
-Los datos de cada rifa (nombre, precio, fecha del sorteo, premios, cuenta bancaria,
-Mercado Pago, WhatsApp, logo) están en `lib/raffles.js`. Las páginas los leen desde
-`/api/config`; los campos en `null` o listas vacías se ocultan. Para cambiar un dato,
-edita ese archivo y despliega.
+Cada rifa tiene su carpeta en `rifas/<id>/`:
 
-Para una rifa nueva: agrega su entrada en `lib/raffles.js`, crea la base en Neon, crea
-el proyecto en Vercel con `RAFFLE`, `DATABASE_URL`, el Blob y `ADMIN_ACCESS_KEY`, y
-aplica las migraciones en la base nueva.
+```
+rifas/
+├── jmj/
+│   ├── config.js      datos de la rifa
+│   ├── logo.jpeg
+│   └── documentos/    guías y respaldos (no se suben: están en .gitignore)
+└── postconfirmacion/
+    ├── config.js
+    └── documentos/
+```
+
+`config.js` tiene nombre, precio, primer número, fecha del sorteo, premios, cuenta
+bancaria, Mercado Pago, WhatsApp, logo y si los vendedores se inscriben solos
+(`rifas/jmj/config.js` explica cada campo). `lib/raffles.js` los reúne y las páginas
+los leen desde `/api/config`; los campos en `null`, `false` o listas vacías se ocultan.
+Para cambiar un dato, edita el `config.js` de la rifa y despliega.
+
+Para una rifa nueva:
+1. Copia una carpeta de `rifas/` con el id de la rifa nueva (ej. `rifas/nueva/`),
+   cambia su `config.js` y su logo, e impórtala en `lib/raffles.js`.
+2. Crea la base en Neon y aplica las migraciones en ella.
+3. Crea el proyecto en Vercel conectado a este repositorio, con `RAFFLE=<id>`,
+   `DATABASE_URL`, un Blob y `ADMIN_ACCESS_KEY`.
+
+Las columnas que solo usa una rifa (como teléfono y RUT de vendedores, para
+`sellerSignup`) se omiten en las demás con el `omit` de Prisma en `lib/db.js`, así
+esas bases no necesitan la migración.
 
 ## Dos flujos
 

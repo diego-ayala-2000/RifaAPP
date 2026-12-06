@@ -2,7 +2,7 @@
 // Marcas en el HTML:
 //   data-raffle-text="Vendedores · {title}"  → texto con {campos} reemplazados
 //   data-raffle-src / data-raffle-alt / data-raffle-href="campo"
-//   data-raffle-show="campo"                → se oculta si el campo está vacío
+//   data-raffle-show="campo"                → se oculta si el campo está vacío o en false
 //   data-price-qty="5"                      → precio de 5 rifas, con formato $10.000
 // Los scripts de cada página esperan a window.raffleReady antes de usar el precio.
 (function () {
@@ -11,7 +11,7 @@
   }
 
   function isEmpty(value) {
-    return value == null || value === '' || (Array.isArray(value) && value.length === 0);
+    return value == null || value === false || value === '' || (Array.isArray(value) && value.length === 0);
   }
 
   function fill(template, raffle) {

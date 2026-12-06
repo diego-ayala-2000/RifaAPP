@@ -10,3 +10,6 @@ npm-debug.log*
 .agents/
 .windsurf/
 skills-lock.json
+
+# Documentos de cada rifa (guías con la clave de admin, respaldos con datos personales)
+rifas/*/documentos/
