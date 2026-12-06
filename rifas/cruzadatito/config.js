@@ -2,7 +2,7 @@
 // Los campos en null o listas vacías se ocultan en la página. Ver rifas/jmj/config.js
 // para la explicación de cada campo.
 //
-// PENDIENTE: confirmar precio y agregar Mercado Pago (mercadoPagoUrl).
+// PENDIENTE: agregar Mercado Pago (mercadoPagoUrl).
 export default {
   shortName: 'Cruzada por Tito',
   title: 'Rifa Cruzada por Tito',
@@ -23,8 +23,7 @@ export default {
     closing: '¡Gracias por ser parte de esta CRUZADA! 💙'
   },
   logo: null,
-  // PENDIENTE: confirmar precio.
-  price: 2000,
+  price: 3000,
   firstNumber: 1,
   draw: {
     title: 'Sorteo a fines de enero de 2027',
