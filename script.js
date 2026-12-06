@@ -142,6 +142,18 @@ function applyRaffle(raffle) {
   renderPrizes(raffle.prizes || [], raffle.prizesRanked !== false);
   labelPaymentOptions();
 
+  // Historia de la rifa (opcional): un párrafo por elemento.
+  const storyText = document.getElementById('storyText');
+  if (storyText && raffle.story?.paragraphs) {
+    storyText.replaceChildren(
+      ...raffle.story.paragraphs.map((text) => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        return p;
+      })
+    );
+  }
+
   const commonFundLink = document.getElementById('commonFundLink');
   if (commonFundLink && raffle.commonFundWhatsapp) {
     commonFundLink.href = `https://wa.me/${raffle.commonFundWhatsapp}?text=${encodeURIComponent('Hola, mi nombre es: ')}`;
