@@ -56,6 +56,8 @@ export default {
   mercadoPagoUrl: 'https://link.mercadopago.cl/cruzadaportito',
   sellerNoun: null,
   commonFundWhatsapp: null,
+  // WhatsApp al que los compradores envían su comprobante (en vez de al vendedor).
+  proofWhatsapp: '56940986256',
   contactEmail: null,
   // Un solo vendedor: su enlace se crea en el panel admin (Dashboards → Vendedores).
   sellerSignup: false

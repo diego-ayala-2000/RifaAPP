@@ -170,8 +170,26 @@ function applyRaffle(raffle) {
     commonFundLink.href = `https://wa.me/${raffle.commonFundWhatsapp}?text=${encodeURIComponent('Hola, mi nombre es: ')}`;
   }
 
+  // proofWhatsapp: todos los comprobantes van a un mismo WhatsApp (en vez de al vendedor).
+  const proofWhatsapp = raffle.proofWhatsapp ? String(raffle.proofWhatsapp).replace(/\D/g, '') : '';
+  const proofPath = document.getElementById('proofPath');
+  if (proofPath) proofPath.hidden = !proofWhatsapp || Boolean(raffle.commonFundWhatsapp);
+  document.querySelectorAll('.seller-proof').forEach((el) => { el.hidden = Boolean(proofWhatsapp); });
+  if (proofWhatsapp) {
+    // 56940986256 → +56 9 4098 6256
+    const pretty = proofWhatsapp.length === 11
+      ? `+${proofWhatsapp.slice(0, 2)} ${proofWhatsapp[2]} ${proofWhatsapp.slice(3, 7)} ${proofWhatsapp.slice(7)}`
+      : `+${proofWhatsapp}`;
+    document.querySelectorAll('.proof-phone').forEach((el) => { el.textContent = pretty; });
+    const proofLink = document.getElementById('proofWhatsappLink');
+    if (proofLink) {
+      const text = `Hola, te envío el comprobante de mi compra de la ${raffle.title}. Mi nombre es: `;
+      proofLink.href = `https://wa.me/${proofWhatsapp}?text=${encodeURIComponent(text)}`;
+    }
+  }
+
   const singlePath = document.getElementById('singlePath');
-  if (singlePath) singlePath.hidden = Boolean(raffle.commonFundWhatsapp);
+  if (singlePath) singlePath.hidden = Boolean(raffle.commonFundWhatsapp) || Boolean(proofWhatsapp);
 
   const contactLink = document.getElementById('contactLink');
   if (contactLink && raffle.contactEmail) {

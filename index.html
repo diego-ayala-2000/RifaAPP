@@ -76,8 +76,10 @@
           <div class="info-item">
             <span class="info-number">2</span>
             <span class="info-icon">📲</span>
-            <h3>Envía tu comprobante al vendedor</h3>
-            <p>Reenvía el comprobante a la persona que te vendió la rifa para que asigne tus tickets y queda atento: te los enviará por WhatsApp.</p>
+            <h3 class="seller-proof">Envía tu comprobante al vendedor</h3>
+            <p class="seller-proof">Reenvía el comprobante a la persona que te vendió la rifa para que asigne tus tickets y queda atento: te los enviará por WhatsApp.</p>
+            <h3 data-raffle-show="proofWhatsapp">Envía tu comprobante por WhatsApp</h3>
+            <p data-raffle-show="proofWhatsapp">Mándalo al <strong class="proof-phone"></strong> y te responderemos con tus números de rifa.</p>
           </div>
         </div>
       </section>
@@ -218,6 +220,20 @@
               </a>
             </div>
           </div>
+        </div>
+
+        <!-- Con WhatsApp para comprobantes: todos los comprobantes van a ese número. -->
+        <div id="proofPath" hidden>
+          <p class="section-subtitle">
+            Una vez realizado tu pago, <strong>envía el comprobante por WhatsApp al <span class="proof-phone"></span></strong>
+            para que te asignemos tus tickets.
+          </p>
+          <div class="hint-list">
+            <p>📲 Envía la foto o el PDF del comprobante, junto con tu nombre y correo.</p>
+            <p>🔢 Registraremos tu compra y te responderemos con tus números de rifa.</p>
+            <p>✅ Tu participación queda confirmada cuando verificamos el pago.</p>
+          </div>
+          <a class="wa-btn" id="proofWhatsappLink" target="_blank" rel="noopener noreferrer">Enviar comprobante por WhatsApp</a>
         </div>
 
         <!-- Sin fondo común: un solo camino, el comprobante va al vendedor. -->

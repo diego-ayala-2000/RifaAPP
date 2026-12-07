@@ -1570,3 +1570,8 @@ button:hover {
   box-shadow: none;
   padding: 0;
 }
+
+/* index.html · paso 2 con WhatsApp para comprobantes */
+#proofPath .wa-btn {
+  margin-top: 16px;
+}
