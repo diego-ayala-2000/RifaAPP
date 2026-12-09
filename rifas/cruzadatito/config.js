@@ -46,12 +46,12 @@ export default {
   prizesRanked: false,
   prizeNote: null,
   bank: {
-    name: 'Héctor Manuel',
-    rut: '12.054.959-6',
-    accountType: 'CuentaRUT',
-    account: '00012054959',
-    bank: 'BancoEstado',
-    email: 'titohr@gmail.com y saraheviab@gmail.com'
+    name: 'Sara Hevia',
+    rut: '20.430.205-7',
+    accountType: 'Cuenta corriente',
+    account: '19821601667',
+    bank: 'Banco Falabella',
+    email: 'saraheviab@gmail.com y titohr@gmail.com'
   },
   mercadoPagoUrl: 'https://link.mercadopago.cl/cruzadaportito',
   sellerNoun: null,
